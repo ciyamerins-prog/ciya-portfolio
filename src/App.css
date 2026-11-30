@@ -182,3 +182,663 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* =================================
+   PROJECT CASE STUDY — TWO COLUMN LAYOUT
+================================= */
+
+.project-page .case-study-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 35px 8% 65px;
+  align-items: stretch;
+}
+
+/* Individual case-study cards */
+.project-page .case-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 28px;
+  margin: 0;
+  border: 1px solid rgba(37, 45, 40, 0.28);
+  border-bottom: 1px solid rgba(37, 45, 40, 0.28);
+  background: rgba(240, 237, 221, 0.08);
+}
+
+/* Section labels */
+.project-page .case-section-label {
+  padding: 0;
+}
+
+.project-page .case-section-label .eyebrow {
+  position: static;
+  font-size: 0.72rem;
+}
+
+/* Section headings */
+.project-page .case-section-main h2 {
+  font-size: clamp(1.8rem, 2.7vw, 2.7rem);
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+
+/* Paragraphs */
+.project-page .case-section-main > p {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  margin-bottom: 13px;
+}
+
+/* First paragraph */
+.project-page .case-section-main .case-lead {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+/* Section 03 — System development spans full width */
+.project-page .case-section:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.project-page .case-section:nth-child(3) .case-section-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 35px;
+  align-items: start;
+}
+
+.project-page .case-section:nth-child(3) .case-section-main h2 {
+  grid-column: 1 / -1;
+}
+
+/* Keep system development paragraphs together */
+.project-page .case-section:nth-child(3) .case-section-main > p {
+  grid-column: 1 / -1;
+  max-width: 850px;
+}
+
+/* Screenshots */
+.project-page .case-section:nth-child(3) .case-image-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.project-page .case-section:nth-child(3) .case-study-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-page .case-section:nth-child(3) .case-study-figure img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+/* Section 06 — Full width */
+.project-page .case-section:nth-child(6) {
+  grid-column: 1 / -1;
+}
+
+/* Keep reflection content at a readable width */
+.project-page .case-section:nth-child(6):not(.popcon-outcome-section) .case-section-main {
+  max-width: 850px;
+}
+
+/* Notes */
+.project-page .case-note {
+  margin-top: 18px;
+  padding: 18px 20px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 750px) {
+  .project-page .case-study-content {
+    grid-template-columns: 1fr;
+    padding: 25px 6% 45px;
+    gap: 16px;
+  }
+
+  .project-page .case-section,
+  .project-page .case-section:nth-child(3),
+  .project-page .case-section:nth-child(6) {
+    grid-column: auto;
+  }
+
+  .project-page .case-section:nth-child(3) .case-section-main {
+    display: block;
+  }
+
+  .project-page .case-section:nth-child(3) .case-image-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-page .case-section {
+    padding: 22px 18px;
+  }
+
+  .project-page .case-section:nth-child(3) .case-image-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =================================
+   PROJECT SECTIONS — EARTHY COLOUR BLOCKS
+================================= */
+
+/* Main page background */
+.project-page {
+  background: #858B70 !important;
+  color: #302D27;
+}
+
+/* Remove the old transparent section backgrounds */
+.project-page .case-section {
+  border: none;
+  border-radius: 3px;
+  padding: 32px;
+  color: #302D27;
+}
+
+/* Section 01 — Warm taupe */
+.project-page .case-section:nth-child(1) {
+  background: #D5C5AF;
+}
+
+/* Section 02 — Muted clay */
+.project-page .case-section:nth-child(2) {
+  background: #B98268;
+}
+
+/* Section 03 — Stone beige */
+.project-page .case-section:nth-child(3) {
+  background: #C5B9A4;
+}
+
+/* Section 04 — Dusty rose */
+.project-page .case-section:nth-child(4) {
+  background: #B98D91;
+}
+
+/* Section 05 — Deep muted olive */
+.project-page .case-section:nth-child(5) {
+  background: #707960;
+}
+
+/* Section 06 — Warm ivory */
+.project-page .case-section:nth-child(6) {
+  background: #DCD8C8;
+}
+
+/* Consistent dark text across all sections */
+.project-page .case-section h2,
+.project-page .case-section p,
+.project-page .case-section .eyebrow,
+.project-page .case-section figcaption {
+  color: #302D27;
+}
+
+/* Make section numbers and labels slightly more prominent */
+.project-page .case-section .eyebrow {
+  opacity: 0.8;
+  letter-spacing: 0.1em;
+}
+
+/* Notes should remain distinct within each section */
+.project-page .case-note {
+  background: rgba(48, 45, 39, 0.08);
+  border-left: 3px solid rgba(48, 45, 39, 0.55);
+}
+
+/* Images */
+.project-page .case-study-figure img {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* Slightly soften the cards */
+.project-page .case-section {
+  transition: background-color 0.25s ease;
+}
+
+/* Mobile spacing */
+@media (max-width: 750px) {
+  .project-page .case-section {
+    padding: 24px;
+  }
+}
+
+
+/* PROJECT PAGE — INDIVIDUAL SECTION COLOURS */
+
+.project-page .case-section:nth-child(1) {
+  background: #D5C5AF !important;
+}
+
+.project-page .case-section:nth-child(2) {
+  background: #B98268 !important;
+}
+
+.project-page .case-section:nth-child(3) {
+  background: #C5B9A4 !important;
+}
+
+.project-page .case-section:nth-child(4) {
+  background: #B98D91 !important;
+}
+
+.project-page .case-section:nth-child(5) {
+  background: #707960 !important;
+}
+
+.project-page .case-section:nth-child(6) {
+  background: #DCD8C8 !important;
+}
+
+/* Consistent text colour */
+.project-page .case-section h2,
+.project-page .case-section p,
+.project-page .case-section .eyebrow,
+.project-page .case-section figcaption {
+  color: #302D27 !important;
+}
+
+/* Remove old borders and add subtle separation */
+.project-page .case-section {
+  border: 1px solid rgba(48, 45, 39, 0.12) !important;
+  border-radius: 3px;
+}
+
+
+/* SECTION 03 — LARGER SIDE-BY-SIDE PHONE SCREENS */
+
+.project-page .case-section:nth-child(3) .case-section-main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(380px, 1.15fr);
+  column-gap: 28px;
+  align-items: start;
+}
+
+.project-page .case-section:nth-child(3) .case-section-main h2,
+.project-page .case-section:nth-child(3) .case-section-main > p {
+  grid-column: 1;
+}
+
+.project-page .case-section:nth-child(3) .case-image-grid {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+  margin: 0;
+  padding: 10px;
+  background: transparent;
+}
+
+.project-page .case-section:nth-child(3) .case-study-figure {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.project-page .case-section:nth-child(3) .case-study-figure img {
+  width: 100%;
+  height: 380px;
+  object-fit: contain;
+  display: block;
+  padding: 4px;
+  background: #303C35;
+  border-radius: 12px;
+}
+
+.project-page .case-section:nth-child(3) .case-study-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+  .project-page .case-section:nth-child(3) .case-section-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-page .case-section:nth-child(3) .case-image-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-page .case-section:nth-child(3) .case-study-figure img {
+    height: 280px;
+  }
+}
+
+
+/* PROJECT INTRO — TEXT LEFT, MAIN IMAGE RIGHT */
+
+.project-page .project-information {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 45px;
+  align-items: center;
+  padding: 55px 8%;
+}
+
+.project-page .project-information > div:first-child {
+  min-width: 0;
+}
+
+.project-page .project-information > div:first-child h2 {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.project-page .project-information > div:last-child {
+  min-width: 0;
+}
+
+/* Main project image */
+.project-page .project-information img {
+  width: 100%;
+  height: 440px;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 750px) {
+  .project-page .project-information {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 35px 6%;
+  }
+
+  .project-page .project-information img {
+    height: 300px;
+  }
+}
+
+
+/* PROJECT INTRO — THREE COLUMN LAYOUT */
+
+.project-page .project-information {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.3fr;
+  gap: 32px;
+  align-items: center;
+  padding: 55px 8%;
+}
+
+.project-page .project-info-intro {
+  min-width: 0;
+}
+
+.project-page .project-info-intro h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.1;
+}
+
+.project-page .project-info-details {
+  min-width: 0;
+}
+
+.project-page .project-info-image {
+  width: 100%;
+  min-width: 0;
+}
+
+.project-page .project-info-image img {
+  display: block;
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+  .project-page .project-information {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .project-page .project-info-image {
+    grid-column: 1 / -1;
+  }
+
+  .project-page .project-info-image img {
+    height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-page .project-information {
+    grid-template-columns: 1fr;
+    padding: 35px 6%;
+  }
+
+  .project-page .project-info-image {
+    grid-column: auto;
+  }
+
+  .project-page .project-info-image img {
+    height: 280px;
+  }
+}
+
+/* PopCon system diagram: landscape two-column layout */
+
+.project-page .popcon-system-section .case-section-main {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  column-gap: 35px;
+  align-items: center;
+}
+
+.project-page .popcon-system-section .case-section-main h2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.project-page .popcon-system-section .case-section-main > p {
+  grid-column: 1;
+  max-width: none;
+}
+
+.project-page .popcon-system-section .case-image-grid {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.project-page .popcon-system-section .case-study-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.project-page .popcon-system-section .case-study-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+}
+
+/* Stack the content on smaller screens */
+
+@media (max-width: 750px) {
+  .project-page .popcon-system-section .case-section-main {
+    display: block;
+  }
+
+  .project-page .popcon-system-section .case-image-grid {
+    margin-top: 25px;
+  }
+}
+
+/* PopCon: large images alongside section text */
+
+.project-page .case-study-content .popcon-system-section .case-section-main,
+.project-page .case-study-content .popcon-outcome-section .case-section-main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr);
+  column-gap: 35px;
+  align-items: center;
+}
+
+.project-page .case-study-content .popcon-system-section .case-section-main h2,
+.project-page .case-study-content .popcon-outcome-section .case-section-main h2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.project-page .case-study-content .popcon-system-section .case-section-main > p,
+.project-page .case-study-content .popcon-outcome-section .case-section-main > p {
+  grid-column: 1;
+  max-width: none;
+}
+
+.project-page .case-study-content .popcon-system-section .case-image-grid,
+.project-page .case-study-content .popcon-outcome-section .case-image-grid {
+  grid-column: 2;
+  grid-row: 1 / span 10;
+  display: block;
+  width: 100%;
+  margin: 0;
+  align-self: center;
+}
+
+.project-page .case-study-content .popcon-system-section .case-study-figure,
+.project-page .case-study-content .popcon-outcome-section .case-study-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.project-page .case-study-content .popcon-system-section .case-study-figure img,
+.project-page .case-study-content .popcon-outcome-section .case-study-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Mobile layout */
+
+@media (max-width: 750px) {
+  .project-page .case-study-content .popcon-system-section .case-section-main,
+  .project-page .case-study-content .popcon-outcome-section .case-section-main {
+    display: block;
+  }
+
+  .project-page .case-study-content .popcon-system-section .case-image-grid,
+  .project-page .case-study-content .popcon-outcome-section .case-image-grid {
+    margin-top: 25px;
+  }
+}
+
+/* PopCon outcome section: use the full available width */
+
+.project-page .case-study-content .popcon-outcome-section {
+  grid-column: 1 / -1 !important;
+}
+
+.project-page .case-study-content .popcon-outcome-section .case-section-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  column-gap: 45px;
+  align-items: center;
+}
+
+.project-page .case-study-content .popcon-outcome-section .case-section-main h2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.project-page .case-study-content .popcon-outcome-section .case-section-main > p {
+  grid-column: 1;
+  max-width: 100%;
+}
+
+.project-page .case-study-content .popcon-outcome-section .case-image-grid {
+  grid-column: 2;
+  grid-row: 1 / span 10;
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+
+.project-page .case-study-content .popcon-outcome-section .case-study-figure img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+@media (max-width: 750px) {
+  .project-page .case-study-content .popcon-outcome-section {
+    grid-column: auto !important;
+  }
+
+  .project-page .case-study-content .popcon-outcome-section .case-section-main {
+    display: block;
+  }
+
+  .project-page .case-study-content .popcon-outcome-section .case-image-grid {
+    margin-top: 25px;
+  }
+}
+
+/* PopCon outcome: remove width restrictions */
+
+.project-page .popcon-outcome-section,
+.project-page .popcon-outcome-section .case-section-main {
+  width: 100%;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.project-page .popcon-outcome-section .case-section-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 35px;
+  align-items: center;
+}
+
+.project-page .popcon-outcome-section .case-image-grid {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+.project-page .popcon-outcome-section .case-study-figure img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+@media (max-width: 750px) {
+  .project-page .popcon-outcome-section .case-section-main {
+    display: block;
+  }
+}

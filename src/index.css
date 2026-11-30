@@ -1601,3 +1601,330 @@ body {
 .homepage .project-card-bottom {
   font-size: 0.78rem;
 }
+
+
+/* =================================
+   PROJECT PAGES — MUTED OLIVE THEME
+================================= */
+
+.project-page {
+  background: #858B70 !important;
+  color: #252D28;
+  min-height: 100vh;
+}
+
+/* Keep all main sections on the same background */
+.project-page .project-nav,
+.project-page .project-hero,
+.project-page .project-information,
+.project-page .case-study-content,
+.project-page .case-section {
+  background: transparent !important;
+  color: #252D28;
+}
+
+/* Navigation */
+.project-page .project-nav {
+  border-bottom: 1px solid rgba(37, 45, 40, 0.3);
+}
+
+.project-page .project-nav a {
+  color: #252D28;
+}
+
+/* Main headings */
+.project-page h1,
+.project-page h2,
+.project-page h3,
+.project-page h4 {
+  color: #252D28;
+}
+
+/* Body text */
+.project-page p {
+  color: #303C35;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Labels and metadata */
+.project-page .eyebrow,
+.project-page .project-category,
+.project-page .project-number,
+.project-page .project-label {
+  color: #F0EBDD;
+}
+
+/* Section dividers */
+.project-page .project-hero,
+.project-page .project-information {
+  border-bottom: 1px solid rgba(37, 45, 40, 0.35);
+}
+
+.project-page .case-section {
+  border-bottom: 1px solid rgba(37, 45, 40, 0.3);
+  padding-bottom: 35px;
+  margin-bottom: 35px;
+}
+
+.project-page .case-section:last-child {
+  border-bottom: none;
+}
+
+/* Notes */
+.project-page .case-note {
+  background: rgba(37, 45, 40, 0.08);
+  border-left: 3px solid #626B55;
+  color: #252D28;
+}
+
+/* Technology tags */
+.project-page .project-tags span {
+  color: #252D28;
+  border-color: rgba(37, 45, 40, 0.4);
+}
+
+/* Image backgrounds */
+.project-page .project-cover-wrap,
+.project-page .case-study-figure img {
+  background: rgba(240, 237, 221, 0.18);
+}
+
+/* Image captions */
+.project-page .case-study-figure figcaption {
+  color: #303C35;
+}
+
+/* Next project section */
+.project-page .next-project-section {
+  background: transparent;
+  border-top: 1px solid rgba(37, 45, 40, 0.3);
+}
+
+.project-page .project-navigation-card {
+  color: #252D28;
+  border-color: rgba(37, 45, 40, 0.4);
+}
+
+.project-page .project-navigation-card:hover {
+  background: #303C35;
+  color: #F0EBDD;
+}
+
+/* Footer */
+.project-page .footer {
+  background: #252D28;
+  color: #F0EBDD;
+}
+
+.project-page .footer a {
+  color: #F0EBDD;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .project-page .project-information {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-page *,
+  .project-page *::before,
+  .project-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* =================================
+   PROJECT PAGES — COMPACT EDITORIAL LAYOUT
+================================= */
+
+/* HERO */
+.project-page .project-hero {
+  padding: 48px 8% 55px;
+}
+
+.project-page .project-title {
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  line-height: 1;
+  max-width: 950px;
+}
+
+.project-page .project-hero-top {
+  margin-bottom: 22px;
+}
+
+.project-page .project-hero-bottom {
+  margin-top: 22px;
+  margin-bottom: 28px;
+}
+
+.project-page .project-subtitle {
+  max-width: 620px;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+
+/* COVER IMAGE */
+.project-page .project-cover-wrap {
+  height: clamp(240px, 38vw, 460px);
+}
+
+/* PROJECT OVERVIEW */
+.project-page .project-information {
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 7%;
+  padding: 60px 10%;
+}
+
+.project-page .project-info-intro h2 {
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+}
+
+.project-page .project-info-details {
+  gap: 24px 28px;
+}
+
+/* CASE STUDY CONTENT */
+.project-page .case-study-content {
+  padding: 10px 10% 50px;
+}
+
+.project-page .case-section {
+  grid-template-columns: 0.65fr 1.35fr;
+  gap: 6%;
+  padding: 55px 0;
+  margin-bottom: 0;
+}
+
+.project-page .case-section-main h2 {
+  font-size: clamp(2rem, 3.5vw, 3.6rem);
+  line-height: 1.08;
+  margin-bottom: 20px;
+  max-width: 650px;
+}
+
+.project-page .case-section-main > p {
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 680px;
+  margin-bottom: 16px;
+}
+
+.project-page .case-section-main .case-lead {
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.project-page .case-section-label {
+  padding-top: 8px;
+}
+
+/* NOTES */
+.project-page .case-note {
+  margin-top: 25px;
+  padding: 20px 24px;
+}
+
+.project-page .case-note p {
+  font-size: 1.4rem;
+}
+
+/* IMAGE GALLERY */
+.project-page .case-image-grid {
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.project-page .case-study-figure img {
+  max-height: 380px;
+}
+
+.project-page .case-study-figure figcaption {
+  font-size: 0.75rem;
+}
+
+/* NEXT PROJECT */
+.project-page .next-project-section {
+  padding: 60px 10%;
+}
+
+.project-page .next-project-section > h2 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  margin: 15px 0 30px;
+}
+
+.project-page .project-navigation-card {
+  min-height: 145px;
+  padding: 20px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .project-page .project-information {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 50px 8%;
+  }
+
+  .project-page .case-study-content {
+    padding-right: 8%;
+    padding-left: 8%;
+  }
+
+  .project-page .case-section {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 45px 0;
+  }
+
+  .project-page .case-section-label .eyebrow {
+    position: static;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .project-page .project-hero {
+    padding: 40px 6% 45px;
+  }
+
+  .project-page .project-title {
+    font-size: clamp(3rem, 13vw, 5rem);
+  }
+
+  .project-page .project-cover-wrap {
+    height: 280px;
+  }
+
+  .project-page .project-information {
+    padding: 45px 7%;
+  }
+
+  .project-page .case-study-content {
+    padding: 5px 7% 35px;
+  }
+
+  .project-page .case-section {
+    padding: 38px 0;
+  }
+
+  .project-page .case-section-main h2 {
+    font-size: 2.3rem;
+  }
+
+  .project-page .case-section-main > p {
+    font-size: 0.98rem;
+  }
+
+  .project-page .case-image-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-page .next-project-section {
+    padding: 45px 7%;
+  }
+}

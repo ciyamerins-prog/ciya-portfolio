@@ -12,7 +12,8 @@ const projectData = {
     overview:
       "This project explored the development of an accessible switch interface for people with cerebral palsy and significant physical disabilities.",
     role:
-      "Software interface development, UI design, Android refinement, iOS integration support, documentation and team coordination.",
+      
+      "Android application development, gaze-detection refinement, interface design, Windows software troubleshooting, software testing and integration, visual and auditory feedback refinement, technical documentation, user-manual development, demonstration preparation and team coordination.",
     technologies: ["Python", "MediaPipe", "Android", "iOS", "ESP32"],
     image: "/assets/eye-gaze-switch/eye-gaze-switch.png",
     
@@ -97,7 +98,8 @@ const projectData = {
     overview:
       "A controller concept combining a Hall-effect joystick and capacitive touch inputs to support single-handed interaction.",
     role:
-      "Project design, CAD, component selection and prototyping contributions.",
+      
+      "Product and CAD design, physical prototyping, design refinement, materials research and evaluation, component selection, bill of materials preparation, technical documentation, report writing, team organisation and presentation preparation.",
     technologies: [
       "CAD",
       "Raspberry Pi Pico",
@@ -206,35 +208,212 @@ const projectData = {
     ],
   },
 
+  
   "sleep-apnoea": {
-    number: "03",
-    title: "Sleep Apnoea Detection",
-    category: "BIOSIGNAL PROCESSING",
-    subtitle:
-      "Investigating ECG and oxygen saturation features for sleep apnoea classification.",
-    overview:
-      "A biomedical signal-processing project exploring physiological features and machine-learning approaches for identifying sleep apnoea events.",
-    role:
-      "ECG and SpO₂ feature extraction, signal processing and classification analysis.",
-    technologies: ["MATLAB", "ECG", "SpO₂", "Machine Learning"],
-    image: "/assets/sleep-apnoea/sleep-apnoea.jpg",
-    
+      number: "03",
+      title: "Sleep Apnoea Detection",
+      category: "BIOSIGNAL PROCESSING",
+      subtitle:
+        "Developing a machine-learning approach to identify sleep apnoea using ECG and oxygen saturation signals.",
+      overview:
+        "A group engineering project focused on processing physiological signals and developing a classifier to distinguish apnoea events from normal breathing.",
+      role:
+        
+      "ECG and SpO₂ signal processing, data preprocessing, physiological feature extraction and engineering, weighted linear regression classifier development and optimisation, model validation, performance analysis, code integration, technical reporting and presentation preparation.",
+      technologies: [
+        "MATLAB",
+        "ECG",
+        "SpO₂",
+        "Signal Processing",
+        "Machine Learning",
+        "Weighted Linear Regression",
+      ],
+      image: "/assets/sleep-apnoea/system-diagram.png",
 
-  },
+      sections: [
+        {
+          label: "01 / THE PROJECT BRIEF",
+          title: "Detecting sleep apnoea through physiological signals.",
+          body: [
+            "This group project investigated the use of electrocardiography (ECG) and peripheral oxygen saturation (SpO₂) signals to identify sleep apnoea. The aim was to develop a machine-learning pipeline capable of distinguishing between apnoea and normal breathing segments.",
+            "Rather than relying on a single physiological measurement, the approach combined information from cardiac activity and blood oxygen saturation to explore how complementary signals could support automated event classification.",
+          ],
+        },
 
+        {
+          label: "02 / THE DESIGN CHALLENGE",
+          title: "Extracting meaningful patterns from physiological data.",
+          body: [
+            "Sleep apnoea can produce changes in both cardiac activity and oxygen saturation. However, physiological recordings contain variations and noise, and the two signals were acquired at different sampling frequencies.",
+            "The challenge was to process these signals into consistent segments, identify features that could represent changes associated with apnoea, and develop a classifier that could distinguish between the two breathing states.",
+          ],
+          note: {
+            label: "PROJECT CONSIDERATIONS",
+            text: "Signal quality · Sampling differences · Feature selection · Class imbalance · Model generalisation",
+          },
+        },
+
+        {
+          label: "03 / SIGNAL PROCESSING",
+          title: "Preparing ECG and SpO₂ recordings for classification.",
+          body: [
+            "The project used ECG recordings sampled at 200 Hz alongside SpO₂ measurements acquired at approximately 1 Hz. The signals were divided into 30-second windows to create individual samples for classification.",
+            "ECG processing focused on identifying R-peaks and deriving RR intervals, providing information about the timing and variability of cardiac cycles. Oxygen saturation measurements were processed separately to capture changes in blood oxygen levels.",
+            "The resulting segments provided a consistent basis for extracting features from both physiological signals and combining them for model development.",
+          ],
+        },
+
+        {
+          label: "04 / FEATURE EXTRACTION",
+          title: "Combining cardiac variability with oxygen saturation.",
+          body: [
+            "Features were extracted from both ECG-derived RR intervals and SpO₂ recordings to represent physiological changes within each 30-second segment.",
+            "The ECG feature set included mean RR interval, standard deviation of RR intervals, NN50 and SDSD. These measurements captured aspects of heart-rate variability and variation between successive cardiac cycles.",
+            "SpO₂ features included mean oxygen saturation, standard deviation, minimum saturation (nadir) and the proportion of time spent below 90% oxygen saturation (T90). Together, these features represented both average oxygenation and periods of reduced saturation.",
+          ],
+          note: {
+            label: "FEATURE GROUPS",
+            text: "ECG: mean RR · std RR · NN50 · SDSD   |   SpO₂: mean · std · nadir · T90",
+          },
+        },
+
+        {
+          label: "05 / CLASSIFIER DEVELOPMENT",
+          title: "Evaluating different approaches to event classification.",
+          body: [
+            "Several machine-learning approaches were explored, including Random Forest, support vector machines and neural networks. However, the relatively small training dataset presented challenges during model development, with more complex approaches showing signs of overfitting during cross-validation.",
+            "The final submitted approach used a class-weighted linear regression classifier to address the imbalance between apnoea and normal samples. My individual work focused on developing and optimising this classifier, including refining its implementation and evaluating its classification performance.",
+            "The team compared implementations developed by different group members before selecting the final submission based on overall performance and reliability.",
+          ],
+        },
+
+        {
+          label: "06 / MY CONTRIBUTIONS",
+          title: "Developing and evaluating the classification approach.",
+          body: [
+            "My main technical contribution focused on the weighted linear regression classifier. I worked on its implementation and optimisation, using the extracted physiological features to classify segments as either apnoea or normal breathing.",
+            "I also contributed to feature extraction and signal-processing refinement, model validation and the integration of code within the wider group workflow. This involved examining how changes to the feature set and classification approach affected model performance.",
+            "Working through the validation results helped identify the challenges associated with limited training data, class imbalance and the generalisation of a model to previously unseen recordings.",
+          ],
+        },
+
+        {
+          label: "07 / MODEL EVALUATION",
+          title: "Understanding the gap between validation and test performance.",
+          body: [
+            "The final classifier was evaluated using cross-validation and a separate held-out test set. Its performance demonstrated the difficulty of reliably identifying apnoea events from a relatively small and imbalanced dataset.",
+            "On the held-out test set, the model achieved a sensitivity of 63.16% and an F1-score of 46.87%. The positive predictive value (PPV) was 37.26%, indicating that a substantial proportion of predicted apnoea events were false positives.",
+            "These results highlighted the importance of considering multiple evaluation metrics rather than relying on sensitivity alone. They also demonstrated the difference between performance during model development and performance on unseen data.",
+          ],
+          note: {
+            label: "HELD-OUT TEST RESULTS",
+            text: "Sensitivity: 63.16%  ·  PPV: 37.26%  ·  F1-score: 46.87%",
+          },
+        },
+
+        {
+          label: "08 / REFLECTION",
+          title: "The importance of reliable validation in biomedical machine learning.",
+          body: [
+            "This project strengthened my understanding of how physiological signals can be transformed into meaningful features for automated classification. It also showed how decisions made during preprocessing, feature selection and model development can influence the reliability of the final system.",
+            "One of the key challenges was the difference between validation and held-out test performance. The results reinforced that a model's performance during development does not necessarily translate to reliable predictions on unseen data, particularly when datasets are small and class distributions are uneven.",
+            "The project gave me practical experience in biomedical signal processing, feature engineering and machine-learning evaluation, while highlighting the further work required before such a system could be considered dependable for clinical use.",
+          ],
+        },
+      ],
+    },
+
+
+  
   "ppg-monitoring": {
     number: "04",
     title: "PPG Pulse Monitoring",
     category: "BIOMEDICAL INSTRUMENTATION",
-    subtitle: "A microcontroller-based pulse monitoring and display system.",
+    subtitle:
+      "Designing a real-time pulse monitoring system using photoplethysmography, embedded processing and a desktop interface.",
     overview:
-      "A pulse monitoring system integrating optical sensing, embedded processing and a Bluetooth-connected graphical interface.",
+      "A biomedical instrumentation project focused on acquiring pulse signals, processing physiological data and presenting heart rate information through a computer-based graphical interface.",
     role:
-      "Circuit assembly, code troubleshooting and system development.",
-    technologies: ["PPG", "ESP32", "Bluetooth", "Python"],
-    image: "/assets/personal/ppg.jpg",
-    sections: [],
+      
+      "ESP32 and optical sensor setup, PPG signal acquisition and processing, pulse-rate calculation, Bluetooth communication, Python graphical user-interface development, real-time waveform visualisation, system integration, testing, troubleshooting, documentation and presentation preparation.",
+    technologies: [
+      "PPG Sensor",
+      "Microcontroller",
+      "Python",
+      "PySimpleGUI",
+      "Bluetooth",
+      "Signal Processing"
+    ],
+    image: "/assets/ppg/gui.png",
+
+    sections: [
+      {
+        label: "01 / PROJECT BRIEF",
+        title: "From optical signal to pulse rate",
+        body: [
+          "The project involved designing a pulse monitoring system using a photoplethysmography (PPG) sensor to detect changes in blood volume and derive a user's pulse rate.",
+          "The system was designed around two connected components: a microcontroller for sensor acquisition and initial processing, and a host computer for further signal handling and real-time visualisation."
+        ]
+      },
+      {
+        label: "02 / SYSTEM ARCHITECTURE",
+        title: "Connecting sensing, processing and visualisation",
+        body: [
+          "The microcontroller acquires the raw PPG signal, performs initial filtering and identifies waveform peaks corresponding to heartbeats. The intervals between detected peaks are used to calculate pulse rate in beats per minute.",
+          "Processed data is transmitted to the host computer over Bluetooth. The Python application receives the incoming data, applies further digital filtering and updates the graphical display."
+        ],
+      },
+      {
+        label: "03 / SIGNAL PROCESSING",
+        title: "Extracting meaningful information from the waveform",
+        body: [
+          "The processing pipeline was designed to reduce noise and artefacts in the acquired PPG signal before identifying individual pulse peaks.",
+          "The time intervals between successive peaks provide the basis for calculating beats per minute. The system also transmits waveform data so that the host application can display the signal alongside the calculated pulse rate."
+        ],
+      },
+      {
+        label: "04 / SOFTWARE INTERFACE",
+        title: "Making physiological data easy to interpret",
+        body: [
+          "A Python-based graphical user interface was developed using PySimpleGUI to present the incoming pulse waveform and current pulse rate.",
+          "The interface was designed to refresh continuously as new Bluetooth data arrived, clearing and redrawing the displayed waveform over a defined time period. A prominent numerical pulse-rate display allows users to interpret the current reading at a glance."
+        ],
+      },
+      {
+        label: "05 / COMMUNICATION AND RELIABILITY",
+        title: "Maintaining a consistent data stream",
+        body: [
+          "The communication design required the microcontroller to transmit data packets to the host computer at one-second intervals. Each packet was intended to contain the latest pulse-rate calculation, raw sensor measurements and a packet sequence number.",
+          "Sequence numbers provide a way to check whether packets arrive in order and identify potential losses. The design also included a display refresh requirement of at least once per second, with a target latency of less than two seconds between an event and its appearance on the interface."
+        ],
+      },
+      {
+        label: "06 / DESIGN AND TESTING",
+        title: "Defining measurable system requirements",
+        body: [
+          "Testing protocols were established to assess the system's communication, display behaviour and readability. These included checking packet transmission frequency, verifying the information contained in each packet and measuring the graphical interface's refresh rate.",
+          "The interface requirements also specified that the current pulse rate should be displayed in a clearly readable text format and update with the latest received data."
+        ],
+      },
+      {
+        label: "07 / MY CONTRIBUTION",
+        title: "Bringing the software and signal display together",
+        body: [
+          "My work focused on the software side of the pulse monitoring system, including signal-processing code, data handling and the graphical interface.",
+          "I contributed to developing and troubleshooting the software and supporting the integration of the sensor data with the computer-based display. This involved working across the signal-processing and interface components to help create a cohesive monitoring workflow."
+        ]
+      },
+      {
+        label: "08 / PROJECT OUTCOME",
+        title: "A connected approach to pulse monitoring",
+        body: [
+          "The project brought together optical sensing, embedded processing, wireless data transmission and a desktop visualisation interface in a single system design.",
+          "It provided practical experience in working across hardware and software boundaries, particularly in translating a continuously acquired physiological signal into information that can be presented and interpreted by a user."
+        ]
+      }
+    ]
   },
+
 
   "emg-system": {
     number: "05",
@@ -244,37 +423,152 @@ const projectData = {
     overview:
       "An electronics project involving EMG signal acquisition, amplification, filtering and motor control.",
     role:
-      "Signal acquisition, instrumentation amplifier and motor circuitry contributions.",
+      
+      "EMG signal acquisition, electrode setup, instrumentation amplifier and signal-conditioning circuit development, filtering, Arduino programming, servo motor control, circuit assembly, hardware–software integration, testing and troubleshooting, technical reporting and presentation preparation.",
     technologies: ["EMG", "Arduino", "Signal Conditioning", "Servo Motor"],
-    image: "/assets/personal/emg.jpg",
-    sections: [],
+    sections: [
+      {
+        label: "01 / THE PROJECT BRIEF",
+        title: "Translating muscle activity into movement.",
+        body: [
+          "This project involved developing an EMG-controlled system that used electrical activity generated by skeletal muscles to control the movement of a servo motor.",
+          "The aim was to demonstrate how physiological signals could be acquired, processed and translated into a physical response, creating a simple interface between human muscle activity and electronic control."
+        ]
+      },
+      {
+        label: "02 / SIGNAL ACQUISITION",
+        title: "Capturing the electrical activity of muscle.",
+        body: [
+          "Surface electromyography (EMG) was used to detect electrical activity produced during muscle contraction. Electrodes captured the signal, which was then passed through a signal-conditioning stage before being used by the control system.",
+          "Signal conditioning helped prepare the acquired EMG signal for further processing and use within the motor-control circuit."
+        ]
+      },
+      {
+        label: "03 / SYSTEM OPERATION",
+        title: "From muscle flexion to servo movement.",
+        body: [
+          "The conditioned EMG signal was used to control a servo motor through an Arduino-based system.",
+          "When the muscle was flexed, the system triggered the servo to rotate clockwise. When the muscle relaxed, the servo moved back in the opposite direction.",
+          "This created a direct relationship between the user's muscle activity and the movement of the motor."
+        ],
+        note: {
+          label: "CONTROL RESPONSE",
+          text: "Muscle flexion → Clockwise rotation  |  Muscle relaxation → Return movement"
+        }
+      },
+      {
+        label: "04 / PROJECT OUTCOME",
+        title: "Demonstrating physiological signal-based control.",
+        body: [
+          "The project demonstrated how EMG signals could be acquired and conditioned to control an external mechanical component. By linking muscle contraction and relaxation to servo movement, the system provided a practical demonstration of biosignal acquisition and embedded motor control.",
+          "The project strengthened my understanding of biomedical instrumentation, signal conditioning and the integration of physiological sensing with electronic control."
+        ]
+      }
+    ],
   },
 
-  "neurostimulator-pcb": {
+  "neurostimulator": {
     number: "06",
     title: "Neurostimulator PCB",
-    category: "MEDICAL DEVICE HARDWARE",
-    subtitle:
-      "Printed circuit board assembly for a neurostimulation-related project.",
+    category: "BIOMEDICAL ELECTRONICS",
+    subtitle: "Developing a Raspberry Pi-based system to interpret a hidden signal.",
     overview:
-      "A hardware-focused project involving the assembly of a neurostimulator printed circuit board.",
-    role: "PCB assembly and hardware development.",
-    technologies: ["PCB", "Electronics", "Hardware"],
-    image: "/assets/neurostimulator/neurostimulator.jpg",
-    sections: [],
+      "A biomedical electronics project completed as a final assignment, involving a Raspberry Pi-based system and custom printed circuit boards designed in KiCad.",
+    role:
+      
+      "Independent project ownership from design through implementation, circuit design, component research and selection, KiCad schematic and PCB layout, PCB preparation and assembly, soldering, Raspberry Pi integration, hardware troubleshooting, circuit testing, technical documentation and presentation.",
+    technologies: ["Raspberry Pi", "KiCad", "PCB Design", "Biomedical Electronics"],
+    sections: [
+      {
+        label: "01 / PROJECT BRIEF",
+        title: "Interpreting a hidden signal.",
+        text:
+          "The project involved developing an electronic system designed to read and interpret a hidden signal provided as part of the final assignment.",
+      },
+      {
+        label: "02 / PCB DESIGN",
+        title: "Designing the circuit boards.",
+        text:
+          "KiCad was used to design the printed circuit boards, translating the electronic system requirements into custom PCB layouts.",
+        images: [
+          {
+            src: "/assets/neurostimulator/printed-circuit-board.png",
+            caption: "PCB design",
+          },
+        ],
+      },
+      {
+        label: "03 / HARDWARE",
+        title: "Building the system.",
+        text:
+          "The system incorporated Raspberry Pi-based hardware and assembled circuit boards as part of the overall electronic implementation.",
+        images: [
+          {
+            src: "/assets/neurostimulator/motherboard.webp",
+            caption: "Hardware board",
+          },
+          {
+            src: "/assets/neurostimulator/boards-assembled.png",
+            caption: "Assembled boards",
+          },
+        ],
+      },
+      {
+        label: "04 / PROJECT OUTCOME",
+        title: "From circuit design to hardware.",
+        text:
+          "The project brought together PCB design, embedded hardware and biomedical electronics in a practical final-assignment build.",
+      },
+    ],
   },
 
   "honours-thesis": {
     number: "07",
     title: "Honours Thesis",
     category: "BIOMEDICAL RESEARCH",
-    subtitle: "A research investigation into fetal monitoring.",
+    subtitle:
+      "Investigating foetal movement monitoring through evidence-based research.",
     overview:
-      "An ongoing honours research project investigating fetal monitoring and the clinical assessment of fetal movement.",
-    role: "Literature review, research analysis and thesis development.",
-    technologies: ["Literature Review", "PRISMA", "Fetal Monitoring"],
+      "An ongoing research project exploring foetal movement monitoring through a structured review of the literature, with the aim of developing a research article for publication in a peer-reviewed journal.",
+    role: 
+      "Independent research planning and management, systematic literature searching, critical appraisal and synthesis of scientific evidence, identification of research gaps, development of research aims and methodology, evaluation of clinical and engineering approaches, interpretation of findings, academic writing and research article development.",
+    technologies: [
+      "Systematic Literature Review",
+      "PRISMA Guidelines",
+      "Meta-analysis",
+      "Biomedical Research",
+    ],
     image: "",
-    sections: [],
+    sections: [
+      {
+        label: "01 / RESEARCH FOCUS",
+        title: "Investigating foetal movement monitoring.",
+        body: [
+          "This research explores foetal movement monitoring, examining existing clinical assessment approaches, their limitations and opportunities for further development.",
+        ],
+      },
+      {
+        label: "02 / LITERATURE REVIEW",
+        title: "Building the evidence base.",
+        body: [
+          "More than 50 research articles have been reviewed to date. The literature review remains ongoing, with findings being organised to identify key developments, limitations and gaps in current research.",
+        ],
+      },
+      {
+        label: "03 / RESEARCH METHODOLOGY",
+        title: "A structured approach to evidence synthesis.",
+        body: [
+          "The research is being developed in accordance with PRISMA guidelines, with a meta-analysis planned where the available evidence and study data allow meaningful comparison.",
+        ],
+      },
+      {
+        label: "04 / PROJECT OUTCOME",
+        title: "Developing a research article for publication.",
+        body: [
+          "The project is currently in progress, with the aim of completing the research article by February 2027 and submitting it to a peer-reviewed journal.",
+        ],
+      },
+    ],
   },
 
   "research": {
@@ -282,13 +576,42 @@ const projectData = {
     title: "Research & Investigations",
     category: "BIOMEDICAL RESEARCH",
     subtitle:
-      "Exploring biomedical engineering through research across different fields.",
+      "Exploring biomedical engineering through research, literature reviews and technical investigations.",
     overview:
-      "A collection of research activities, literature reviews and investigations spanning biomedical engineering, medical technologies and healthcare.",
-    role: "Research, literature analysis and technical investigation.",
-    technologies: ["Literature Reviews", "Biomedical Research"],
+      "A collection of research activities exploring biomedical engineering, emerging medical technologies and their applications in healthcare.",
+    role:
+      
+      "Independent research planning and management, literature searching and review, critical appraisal and evidence synthesis, investigation of biomedical technologies and bioelectronics, evaluation of engineering principles and technical limitations, analysis and interpretation of scientific findings, identification of research opportunities, technical documentation and academic writing.",
+    technologies: [
+      "Literature Reviews",
+      "Scientific Research",
+      "Evidence Analysis",
+      "Biomedical Engineering",
+    ],
     image: "",
-    sections: [],
+    sections: [
+      {
+        label: "01 / RESEARCH INTERESTS",
+        title: "Exploring biomedical engineering.",
+        body: [
+          "Investigating areas across biomedical engineering, with an interest in how engineering principles can contribute to medical technologies and healthcare applications.",
+        ],
+      },
+      {
+        label: "02 / LITERATURE & EVIDENCE",
+        title: "Understanding the research landscape.",
+        body: [
+          "Reviewing and analysing scientific literature to understand existing approaches, evaluate research findings and identify areas for further investigation.",
+        ],
+      },
+      {
+        label: "03 / TECHNICAL INVESTIGATIONS",
+        title: "Connecting research with engineering.",
+        body: [
+          "Exploring technical concepts and developments in biomedical engineering, considering their underlying principles, potential applications and relevance to healthcare.",
+        ],
+      },
+    ],
   },
 };
 
@@ -317,6 +640,19 @@ function ProjectPage() {
     );
   }
 
+    const galleryImages = project.sections.flatMap((section) =>
+    (section.images || []).map((image) => ({
+      ...image,
+      sectionLabel: section.label,
+    }))
+  );
+
+  const findingsSection = project.sections.find((section) =>
+    /outcome|results|evaluation|findings/i.test(
+      `${section.label} ${section.title}`
+    )
+  );
+
   const currentIndex = projectOrder.indexOf(slug);
   const previousSlug =
     currentIndex > 0 ? projectOrder[currentIndex - 1] : null;
@@ -339,6 +675,7 @@ function ProjectPage() {
         </Link>
       </nav>
 
+      
       <header className="project-hero">
         <div className="project-hero-top">
           <span className="eyebrow">
@@ -347,125 +684,125 @@ function ProjectPage() {
           <span className="eyebrow">{project.category}</span>
         </div>
 
-        <h1 className="project-title">
-          {project.title}
-          <span className="project-title-period">.</span>
-        </h1>
+        <div className="project-hero-layout">
+          <div className="project-hero-title">
+            <h1 className="project-title">
+              {project.title}
+              <span className="project-title-period">.</span>
+            </h1>
+            <p className="project-subtitle">{project.subtitle}</p>
+          </div>
 
-        <div className="project-hero-bottom">
-          <p className="project-subtitle">{project.subtitle}</p>
-          <span className="project-scroll-label">
-            SCROLL TO EXPLORE ↓
-          </span>
+          <div className="project-hero-overview">
+            <span className="eyebrow">ABOUT THE PROJECT</span>
+            <p>{project.overview}</p>
+          </div>
         </div>
       </header>
 
-      <section className="project-information">
-        <div className="project-info-intro">
-          <span className="eyebrow">AT A GLANCE</span>
-          <h2>
-            Engineering with
-            <br />
-            <em>purpose.</em>
-          </h2>
+      <section className="project-showcase">
+
+        {/* TOP ROW: ABSTRACT AND CONTRIBUTION */}
+        <div className="showcase-intro">
+          <div className="showcase-contribution">
+            <span className="eyebrow">MY CONTRIBUTION</span>
+            <p>{project.role}</p>
+
+            {project.duration && (
+              <div className="showcase-duration">
+                <span className="eyebrow">DURATION</span>
+                <p>{project.duration}</p>
+              </div>
+            )}
+          </div>
         </div>
 
-        <div className="project-info-details">
-          <div className="info-item">
-            <span className="eyebrow">PROJECT</span>
-            <p>{project.title}</p>
-          </div>
+        {/* MIDDLE ROW: VISUALS */}
+        {(project.image || galleryImages.length > 0) && (
+          <div className="showcase-gallery">
+            <div className="showcase-heading">
+              <span className="eyebrow">PROJECT VISUALS</span>
+              <span className="showcase-count">
+                {String(
+                  galleryImages.length + (project.image ? 1 : 0)
+                ).padStart(2, "0")} FIGURES
+              </span>
+            </div>
 
-          <div className="info-item">
-            <span className="eyebrow">DISCIPLINE</span>
-            <p>{project.category}</p>
-          </div>
+            <div className="showcase-gallery-grid">
+              {project.image && (
+                <figure className="showcase-figure showcase-feature-image">
+                  <img src={project.image} alt={`${project.title} overview`} />
+                  <figcaption>01 — Project overview</figcaption>
+                </figure>
+              )}
 
-          {project.duration && (
-            <div className="info-item">
-              <span className="eyebrow">DURATION</span>
-              <p>{project.duration}</p>
+              {galleryImages.map((image, index) => (
+                <figure className="showcase-figure" key={index}>
+                    <img
+                    src={image.src}
+                    alt={image.alt || image.caption || project.title}
+                    onLoad={(event) => {
+                      const img = event.currentTarget;
+                      img.closest(".showcase-figure")?.classList.toggle(
+                        "is-portrait",
+                        img.naturalHeight > img.naturalWidth
+                      );
+                    }}
+                  />
+                  <figcaption>
+                    {image.caption || `Project image ${index + 1}`}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* BOTTOM ROW: OUTCOMES AND PROJECT DETAILS */}
+        <div className="showcase-bottom">
+
+          {findingsSection && (
+            <div className="showcase-outcomes">
+              <span className="eyebrow">FINDINGS & OUTCOMES</span>
+              <h2>{findingsSection.title}</h2>
+
+              {findingsSection.body?.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+
+              {findingsSection.note && (
+                <div className="showcase-note">
+                  <span className="eyebrow">
+                    {findingsSection.note.label}
+                  </span>
+                  <p>{findingsSection.note.text}</p>
+                </div>
+              )}
             </div>
           )}
 
-          <div className="info-item">
-            <span className="eyebrow">MY CONTRIBUTION</span>
-            <p>{project.role}</p>
-          </div>
+          <div className="showcase-details">
+            <span className="eyebrow">PROJECT DETAILS</span>
 
-          <div className="info-item info-item-technologies">
-            <span className="eyebrow">TOOLS & TECHNOLOGIES</span>
-            <div className="project-tags">
-              {project.technologies.map((technology) => (
-                <span key={technology}>{technology}</span>
-              ))}
+            <div className="showcase-detail-item">
+              <span className="eyebrow">DISCIPLINE</span>
+              <p>{project.category}</p>
+            </div>
+
+            <div className="showcase-detail-item">
+              <span className="eyebrow">TOOLS & TECHNOLOGIES</span>
+              <div className="project-tags">
+                {project.technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {project.image && (
-          <div className="project-info-image">
-            <img
-              src={project.image}
-              alt={`${project.title} project`}
-            />
-          </div>
-        )}
       </section>
 
-
-      <article className="case-study-content">
-        {project.sections.map((section, index) => (
-          <section
-            className={`case-section ${
-              slug === "popcon-controller" && index === 2
-                ? "popcon-system-section"
-                : slug === "popcon-controller" && index === 5
-                ? "popcon-outcome-section"
-                : ""
-            }`}
-            key={index}
-          >
-            <div className="case-section-label">
-              <span className="eyebrow">{section.label}</span>
-            </div>
-
-            <div className="case-section-main">
-              <h2>{section.title}</h2>
-
-              {section.body?.map((paragraph, paragraphIndex) => (
-                <p
-                  key={paragraphIndex}
-                  className={paragraphIndex === 0 ? "case-lead" : ""}
-                >
-                  {paragraph}
-                </p>
-              ))}
-
-              {section.note && (
-                <div className="case-note">
-                  <span className="eyebrow">{section.note.label}</span>
-                  <p>{section.note.text}</p>
-                </div>
-              )}
-
-              {section.images && section.images.length > 0 && (
-                <div className="case-image-grid">
-                  {section.images.map((image, imageIndex) => (
-                    <figure className="case-study-figure" key={imageIndex}>
-                      <img
-                        src={image.src}
-                        alt={image.alt || image.caption}
-                      />
-                      <figcaption>{image.caption}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-        ))}
-      </article>
 
       <section className="next-project-section">
         <span className="eyebrow">KEEP EXPLORING</span>

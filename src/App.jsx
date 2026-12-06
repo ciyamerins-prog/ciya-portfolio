@@ -71,6 +71,26 @@ const projects = [
     image: "/assets/neurostimulator/neurostimulator.jpg",
     imageAlt: "Assembled neurostimulator PCB",
   },
+    {
+    number: "07",
+    slug: "honours-thesis",
+    title: "Honours Thesis",
+    category: "THESIS",
+    description:
+      "Investigating foetal movement monitoring through a review of clinical assessment methods, their limitations and emerging approaches.",
+    tags: ["Foetal Monitoring", "Literature Review", "Women's Health"],
+    imageAlt: "Honours thesis research",
+  },
+  {
+    number: "08",
+    slug: "research",
+    title: "Biomedical Research",
+    category: "RESEARCH",
+    description:
+      "Exploring biomedical engineering research through literature reviews, technology evaluation and investigation of emerging approaches.",
+    tags: ["Biomedical Research", "Literature Review", "Technology"],
+    imageAlt: "Biomedical research",
+  },
 ];
 
 function HomePage() {
@@ -104,6 +124,7 @@ function HomePage() {
             <p>Assistive Technology</p>
             <p>Medical Device Design</p>
             <p>Biomedical Research</p>
+            <p>Thesis in Fetal monitoring technology</p>
           </div>
 
           <div className="hero-intro">
@@ -119,7 +140,7 @@ function HomePage() {
 
         <div className="hero-decoration">
           <span>DESIGN WITH PURPOSE.</span>
-          <span>BUILT WITH CURIOSITY.</span>
+          <span>BUILT WITH PURPOSE.</span>
         </div>
       </section>
 

@@ -31,7 +31,7 @@ a {
 
 .homepage {
   min-height: 100vh;
-  padding: 32px 6%;
+  padding: 0;
   overflow: hidden;
 }
 
@@ -1189,11 +1189,38 @@ body {
 
 /* HOMEPAGE PROJECT LIST */
 
-.projects-grid {
+.homepage .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  border-top: 1px solid #D3C2AE;
+  width: 100%;
+}
+
+/* PROJECT GRID RESPONSIVENESS */
+
+@media (max-width: 900px) {
+  .homepage .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.homepage .project-card {
+  min-height: 240px;
+  padding: 22px;
+}
+
+.homepage .project-details {
+  margin: 25px 0 20px;
+}
+
+.homepage .project-details h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.8rem);
 }
 
 .project-card {
@@ -1209,8 +1236,15 @@ body {
   transition: background 0.3s ease;
 }
 
-.project-card:nth-child(odd) {
-  border-right: 1px solid #D3C2AE;
+/* Consistent dividers between project cards */
+.homepage .project-card {
+  border-right: 1px solid rgba(184, 173, 157, 0.2);
+  border-bottom: 1px solid rgba(184, 173, 157, 0.2);
+}
+
+/* Remove right border from the last card in each row */
+.homepage .project-card:nth-child(3n) {
+  border-right: none;
 }
 
 .project-card:hover {
@@ -1294,16 +1328,34 @@ body {
 
 /* RESPONSIVE PROJECT GRID */
 
-@media (max-width: 700px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+/* Desktop: 4 columns */
+.homepage .projects-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 900px) {
+  .homepage .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-card:nth-child(odd) {
+  .homepage .project-card:nth-child(2n) {
     border-right: none;
   }
 
-  .project-card {
+  .homepage .project-card:nth-child(3n) {
+    border-right: 1px solid rgba(184, 173, 157, 0.2);
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
+  .homepage .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage .project-card {
+    border-right: none !important;
     min-height: 260px;
     padding: 24px 16px;
   }
@@ -1864,67 +1916,53 @@ body {
 
 /* TABLET */
 @media (max-width: 900px) {
-  .project-page .project-information {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 50px 8%;
+  .homepage .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-page .case-study-content {
-    padding-right: 8%;
-    padding-left: 8%;
+  .homepage .project-card:nth-child(3n) {
+    border-right: 1px solid rgba(184, 173, 157, 0.2);
   }
 
-  .project-page .case-section {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 45px 0;
-  }
-
-  .project-page .case-section-label .eyebrow {
-    position: static;
+  .homepage .project-card:nth-child(2n) {
+    border-right: none;
   }
 }
 
-/* MOBILE */
 @media (max-width: 600px) {
-  .project-page .project-hero {
-    padding: 40px 6% 45px;
-  }
-
-  .project-page .project-title {
-    font-size: clamp(3rem, 13vw, 5rem);
-  }
-
-  .project-page .project-cover-wrap {
-    height: 280px;
-  }
-
-  .project-page .project-information {
-    padding: 45px 7%;
-  }
-
-  .project-page .case-study-content {
-    padding: 5px 7% 35px;
-  }
-
-  .project-page .case-section {
-    padding: 38px 0;
-  }
-
-  .project-page .case-section-main h2 {
-    font-size: 2.3rem;
-  }
-
-  .project-page .case-section-main > p {
-    font-size: 0.98rem;
-  }
-
-  .project-page .case-image-grid {
+  .homepage .projects-grid {
     grid-template-columns: 1fr;
   }
 
-  .project-page .next-project-section {
-    padding: 45px 7%;
+  .homepage .project-card {
+    border-right: none !important;
   }
+}
+
+/* FULL-WIDTH HOMEPAGE SECTIONS */
+
+.homepage > nav,
+.homepage > section,
+.homepage > footer {
+  padding-left: 6%;
+  padding-right: 6%;
+}
+
+/* Keep the coloured sections full width */
+.homepage .hero,
+.homepage .about-section,
+.homepage .projects-section,
+.homepage .contact-section {
+  width: 100%;
+}
+
+/* FULL-BLEED ABOUT SECTION */
+
+.homepage .about-section {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-left: 6%;
+  padding-right: 6%;
+  box-sizing: border-box;
 }

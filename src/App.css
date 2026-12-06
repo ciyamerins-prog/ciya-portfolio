@@ -842,3 +842,604 @@
     display: block;
   }
 }
+
+/* =========================================
+   PROJECT PAGES — SHORT EDITORIAL LAYOUT
+========================================= */
+
+.project-page .project-content {
+  width: 100%;
+  padding: 10px 10% 65px;
+}
+
+/* Shared section layout */
+
+.project-page .project-abstract,
+.project-page .project-gallery,
+.project-page .project-findings {
+  display: grid;
+  grid-template-columns: 0.65fr 1.35fr;
+  gap: 6%;
+  padding: 65px 0;
+  border-bottom: 1px solid rgba(37, 45, 40, 0.3);
+}
+
+.project-page .project-content-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.project-page .project-section-number {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(37, 45, 40, 0.65);
+}
+
+/* Abstract */
+
+.project-page .project-abstract-content h2,
+.project-page .project-findings-content h2 {
+  max-width: 650px;
+  margin: 0 0 22px;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.project-page .project-abstract-content h2 em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  text-transform: none;
+  color: #F0EBDD;
+}
+
+.project-page .project-abstract-content > p,
+.project-page .project-findings-content > p {
+  max-width: 680px;
+  margin: 0 0 18px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #303C35;
+}
+
+/* Gallery */
+
+.project-page .project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 22px;
+}
+
+.project-page .project-gallery-item {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-page .project-gallery-image {
+  width: 100%;
+  min-height: 220px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(240, 237, 221, 0.25);
+}
+
+.project-page .project-gallery-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.project-page .project-gallery-item figcaption {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #303C35;
+}
+
+.project-page .gallery-image-number {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #F0EBDD;
+}
+
+/* Findings */
+
+.project-page .project-findings {
+  border-bottom: none;
+}
+
+.project-page .project-findings-content h2 {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+}
+
+.project-page .findings-note {
+  max-width: 680px;
+  margin-top: 28px;
+  padding: 22px 25px;
+  background: rgba(37, 45, 40, 0.08);
+  border-left: 3px solid #626B55;
+}
+
+.project-page .findings-note p {
+  margin-top: 10px;
+  font-family: "Instrument Serif", serif;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .project-page .project-content {
+    padding-right: 8%;
+    padding-left: 8%;
+  }
+
+  .project-page .project-abstract,
+  .project-page .project-gallery,
+  .project-page .project-findings {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 55px 0;
+  }
+
+  .project-page .project-content-label {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-page .project-content {
+    padding: 5px 7% 45px;
+  }
+
+  .project-page .project-abstract,
+  .project-page .project-gallery,
+  .project-page .project-findings {
+    padding: 45px 0;
+  }
+
+  .project-page .project-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .project-page .project-gallery-image {
+    min-height: 200px;
+  }
+
+  .project-page .project-abstract-content h2,
+  .project-page .project-findings-content h2 {
+    font-size: 2.8rem;
+  }
+
+  .project-page .project-abstract-content > p,
+  .project-page .project-findings-content > p {
+    font-size: 0.95rem;
+  }
+}
+
+/* PROJECT PAGE — CLEARER SECTION LABELS */
+
+.project-page .project-content-label .eyebrow {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: #F5F1E8;
+}
+
+.project-page .project-section-number {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #F5F1E8;
+}
+
+.project-page .project-abstract-content > p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+/* PROJECT NAVIGATION — IMPROVED CONTRAST */
+
+.project-page .project-navigation-card {
+  background: #D5C5AF;
+  color: #303C35;
+  border: 1px solid rgba(48, 60, 53, 0.2);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.project-page .project-navigation-card h3,
+.project-page .project-navigation-card .eyebrow {
+  color: #303C35;
+}
+
+.project-page .project-navigation-card:hover,
+.project-page .project-navigation-card:focus-visible {
+  background: #F5F1E8;
+  color: #303C35;
+}
+
+.project-page .project-navigation-card:hover h3,
+.project-page .project-navigation-card:hover .eyebrow,
+.project-page .project-navigation-card:focus-visible h3,
+.project-page .project-navigation-card:focus-visible .eyebrow {
+  color: #303C35;
+}
+
+
+/* =========================================
+   PROJECT PAGE — COMPACT SHOWCASE
+========================================= */
+
+.project-page .project-showcase {
+  width: 100%;
+  padding: 12px 8% 45px;
+  color: #303C35;
+}
+
+/* Abstract and contribution */
+
+.project-page .showcase-intro {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 7%;
+  align-items: start;
+  padding: 30px 0 35px;
+  border-bottom: 1px solid rgba(37, 45, 40, 0.3);
+}
+
+.project-page .showcase-abstract h2 {
+  margin: 12px 0;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2rem, 3.2vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.project-page .showcase-abstract h2 em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  text-transform: none;
+  color: #F5F1E8;
+}
+
+.project-page .showcase-abstract > p,
+.project-page .showcase-contribution > p,
+.project-page .showcase-outcomes > p {
+  margin: 0 0 12px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #303C35;
+}
+
+.project-page .showcase-contribution {
+  padding-left: 25px;
+  border-left: 1px solid rgba(37, 45, 40, 0.3);
+}
+
+.project-page .showcase-duration {
+  margin-top: 22px;
+}
+
+/* Shared labels */
+
+.project-page .project-showcase .eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  color: #F5F1E8;
+}
+
+/* Gallery */
+
+.project-page .showcase-gallery {
+  padding: 28px 0 32px;
+  border-bottom: 1px solid rgba(37, 45, 40, 0.3);
+}
+
+.project-page .showcase-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.project-page .showcase-count {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #F5F1E8;
+}
+
+.project-page .showcase-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project-page .showcase-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-page .showcase-figure img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background: rgba(240, 237, 221, 0.28);
+}
+
+.project-page .showcase-figure figcaption {
+  margin-top: 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #303C35;
+}
+
+/* Outcomes and details */
+
+.project-page .showcase-bottom {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 7%;
+  padding: 30px 0 10px;
+}
+
+.project-page .showcase-outcomes h2 {
+  margin: 12px 0;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(1.8rem, 2.7vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.project-page .showcase-details {
+  padding-left: 25px;
+  border-left: 1px solid rgba(37, 45, 40, 0.3);
+}
+
+.project-page .showcase-detail-item {
+  margin-top: 20px;
+}
+
+.project-page .showcase-detail-item > p {
+  margin-top: 7px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #303C35;
+}
+
+.project-page .showcase-note {
+  margin-top: 18px;
+  padding: 14px 17px;
+  background: rgba(37, 45, 40, 0.08);
+}
+
+.project-page .showcase-note p {
+  margin-top: 7px;
+  font-family: "Instrument Serif", serif;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .project-page .project-showcase {
+    padding-right: 7%;
+    padding-left: 7%;
+  }
+
+  .project-page .showcase-intro,
+  .project-page .showcase-bottom {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 5%;
+  }
+
+  .project-page .showcase-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .project-page .showcase-intro,
+  .project-page .showcase-bottom {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .project-page .showcase-contribution,
+  .project-page .showcase-details {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .project-page .showcase-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-page .showcase-figure img {
+    height: 220px;
+  }
+}
+
+
+/* =========================================
+   PROJECT HERO — TITLE + OVERVIEW SIDE BY SIDE
+========================================= */
+
+.project-page .project-hero {
+  padding-bottom: 35px;
+}
+
+.project-page .project-hero-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 7%;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.project-page .project-hero-title {
+  min-width: 0;
+}
+
+.project-page .project-hero-title .project-title {
+  margin: 0;
+}
+
+.project-page .project-hero-title .project-subtitle {
+  max-width: 520px;
+  margin-top: 18px;
+}
+
+.project-page .project-hero-overview {
+  padding-left: 28px;
+  border-left: 1px solid rgba(37, 45, 40, 0.35);
+}
+
+.project-page .project-hero-overview .eyebrow {
+  display: block;
+  margin-bottom: 13px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #F5F1E8;
+}
+
+.project-page .project-hero-overview p {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #303C35;
+}
+
+/* Align contribution content consistently */
+
+.project-page .showcase-intro {
+  display: block;
+  padding: 20px 0 25px;
+}
+
+.project-page .showcase-contribution {
+  max-width: 750px;
+  padding: 0;
+  border: none;
+}
+
+/* =========================================
+   GALLERY — ADAPT TO IMAGE ORIENTATION
+========================================= */
+
+.project-page .showcase-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.project-page .showcase-figure {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-page .showcase-figure img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  background: rgba(240, 237, 221, 0.28);
+}
+
+/* Portrait images: natural narrow presentation */
+
+.project-page .showcase-figure.is-portrait img {
+  width: auto;
+  max-width: 100%;
+  height: 310px;
+  align-self: center;
+  object-fit: contain;
+  background: rgba(240, 237, 221, 0.28);
+}
+
+/* Landscape images: use the available width */
+
+.project-page .showcase-figure:not(.is-portrait) img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .project-page .project-hero-layout {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 5%;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-page .project-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 25px;
+  }
+
+  .project-page .project-hero-overview {
+    padding: 18px 0 0;
+    border-left: none;
+    border-top: 1px solid rgba(37, 45, 40, 0.35);
+  }
+
+  .project-page .showcase-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .project-page .showcase-figure.is-portrait img {
+    height: 250px;
+  }
+
+  .project-page .showcase-figure:not(.is-portrait) img {
+    height: 160px;
+  }
+}
+
+/* Lighter Tools & Technologies tags on project pages */
+.project-page .project-tags span {
+  background: #F0EBDD !important;
+  color: #303C35 !important;
+  border: 1px solid #D3C2AE !important;
+}
+
+.project-page .project-tags span:hover {
+  background: #E2D8C8 !important;
+}
